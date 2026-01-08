@@ -13,6 +13,7 @@ class ImageController extends GetxController {
   final textC = TextEditingController();
   final imageUrl = ''.obs;
   final isLoading = false.obs;
+  final isDownloading = false.obs;
 
   Future<void> generateImage() async {
     if (textC.text.trim().isEmpty) {
@@ -49,6 +50,11 @@ class ImageController extends GetxController {
     if (imageUrl.value.isEmpty) return;
 
     try {
+      isDownloading.value = true;
+      update();
+
+      AppSnackbar.info('Downloading image...', title: 'Please wait');
+
       bool saved = false;
       final result = imageUrl.value;
 
@@ -70,6 +76,9 @@ class ImageController extends GetxController {
       }
     } catch (e) {
       AppSnackbar.error('Error saving image: $e');
+    } finally {
+      isDownloading.value = false;
+      update();
     }
   }
 

@@ -155,8 +155,30 @@ class _ImageFeatureState extends State<ImageFeature> {
               // Generate Button
               Obx(
                 () => _c.isLoading.value
-                    ? const Center(
-                        child: CircularProgressIndicator(color: Colors.blue),
+                    ? Center(
+                        child: Column(
+                          children: [
+                            const CircularProgressIndicator(color: Colors.blue),
+                            const SizedBox(height: 15),
+                            Text(
+                                  'AI is creating your masterpiece...',
+                                  style: TextStyle(
+                                    color: isDark
+                                        ? Colors.blue[300]
+                                        : Colors.blue[700],
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                )
+                                .animate(
+                                  onPlay: (controller) => controller.repeat(),
+                                )
+                                .shimmer(
+                                  duration: 1500.ms,
+                                  color: Colors.blue[100],
+                                ),
+                          ],
+                        ),
                       )
                     : Container(
                         height: 55,
@@ -210,7 +232,7 @@ class _ImageFeatureState extends State<ImageFeature> {
                           ),
                         ),
                       ),
-              ).animate().fadeIn(delay: 200.ms),
+              ),
 
               const SizedBox(height: 30),
 
@@ -318,12 +340,20 @@ class _ImageFeatureState extends State<ImageFeature> {
                         const SizedBox(width: 20),
                         // Download
                         _buildActionButton(
-                          icon: Icons.download_rounded,
-                          label: 'Download',
-                          color: Colors.blue,
-                          onTap: () {
-                            _c.downloadImage();
-                          },
+                          icon: _c.isDownloading.value
+                              ? Icons.hourglass_empty_rounded
+                              : Icons.download_rounded,
+                          label: _c.isDownloading.value
+                              ? 'Downloading...'
+                              : 'Download',
+                          color: _c.isDownloading.value
+                              ? Colors.grey
+                              : Colors.blue,
+                          onTap: _c.isDownloading.value
+                              ? () {}
+                              : () {
+                                  _c.downloadImage();
+                                },
                         ),
                       ],
                     ).animate().fadeIn(delay: 400.ms),
